@@ -3,7 +3,7 @@
 ## Project overview
 
 - Read `README.md` at the root of the repository.
-- The project is written in C++26.
+- The project is written in C++23.
 
 ## Building
 
