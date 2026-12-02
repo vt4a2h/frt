@@ -139,10 +139,34 @@ Follow these conventions whenever generating, refactoring, or extending tests in
 
 ## 7. Building & Running Tests
 
-- Always build and run **all** tests; do not build or run individual test targets in isolation.
-- Use the `host-clang` CMake preset (do not use other presets unless explicitly stated):
+- Follow the `building` skill for configuring and building targets (prefer the `host-clang` preset, falling back to
+  `host` if unavailable).
+- Before finishing, always build and run **all** tests:
   ```bash
-  cmake --preset host-clang
   cmake --build --preset host-clang --target all -- -v
   ctest --preset host-clang
+  ```
+- During iteration, you can build a single test target (matching the executable name `test-<name-with-hyphens>` created
+  by `frt_add_test` from `tst_<name>.cpp`):
+  ```bash
+  cmake --build --preset host-clang --target test-expected-and-then
+  ```
+- To run specific tests, prefer invoking the test executable directly over CTest:
+    - Test executables are located at `build/<preset>/test/<feature>/test-<name-with-hyphens>` (for example,
+      `tst_expected_and_then.cpp` produces `build/host-clang/test/expected/test-expected-and-then`).
+    - Run all test cases in an executable:
+      ```bash
+      build/host-clang/test/expected/test-expected-and-then -r json -d yes --order lex
+      ```
+    - Run a specific `TEST_CASE` by passing its name as an argument:
+      ```bash
+      build/host-clang/test/expected/test-expected-and-then -r json -d yes --order lex "and_then (void value)"
+      ```
+    - Useful Catch2 flags shown above: `-r json` formats output as JSON (there is no fixed schema, but it includes
+      details on failed test cases and assertions), `-d yes` prints test durations, and `--order lex` runs test cases in
+      deterministic lexicographical order.
+- Alternatively, run matching tests via CTest using `-R <regex>` (note that this runs **all** tests matching the regular
+  expression):
+  ```bash
+  ctest --preset host-clang -R "and_then" --output-on-failure
   ```
