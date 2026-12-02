@@ -3,6 +3,7 @@ add_test(
     configure_tst_proj_cpm
     COMMAND
     ${CMAKE_COMMAND}
+    -DCMAKE_CXX_SCAN_FOR_MODULES=OFF
     -S ${CMAKE_CURRENT_SOURCE_DIR}/proj
     -B ${CMAKE_CURRENT_BINARY_DIR}
     -G ${CMAKE_GENERATOR}
