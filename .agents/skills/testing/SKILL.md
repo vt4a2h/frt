@@ -135,7 +135,7 @@ Follow these conventions whenever generating, refactoring, or extending tests in
 - **Cleanliness**:
     - Double-check and remove any unused statements (e.g., unused `using namespace`), unused variables, and unused
       `#include` headers.
-    - Format modified or created test files using `clang-format`.
+    - Follow the `formatting` skill to format modified or created test files using `clang-format`.
 
 ## 7. Building & Running Tests
 
