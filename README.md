@@ -24,6 +24,7 @@ more information in [CMakePresets.json](CMakePresets.json).
     - [Sequence](#sequence)
     - [Match](#match)
 - [Configuration options](#configuration-options)
+- [Agent skills](#agent-skills)
 
 ## Result types
 
@@ -193,3 +194,17 @@ target_compile_definitions(${my_target}
 | FRT_ENABLE_BENCHMARKING     | OFF           | Configure and build the benchmark suite.                                                                                             |
 | FRT_HARDENED                | ON            | Contract violations terminate the program. Disabling this option may cause undefined behavior (UB), as invariant checks are ignored. |
 | FRT_OPTIMIZE_EXECUTION_PATH | ON            | Use `[[likely]]` and `[[unlikely]]` attributes to allow the compiler to optimize execution paths.                                    |
+
+## Agent skills
+
+This repository includes public [Agent Skills](https://agentskills.io/) in [`skills/`](skills/) (`frt-result`,
+`frt-match`, `frt-traverse-sequence`, and `frt-free-monadic`) to help AI coding agents follow `frt` best practices.
+
+Install them with the [skills CLI](https://github.com/vercel-labs/skills):
+
+```sh
+npx skills add vt4a2h/frt
+```
+
+To install a specific skill, pass `--skill <name>`, or copy the desired folders from [`skills/`](skills/) directly into
+your agent's skills directory.
