@@ -19,6 +19,13 @@
 namespace frt
 {
 
+namespace detail::meta_either_std_expected_
+{
+struct tag_t : common_::tag_t
+{
+};
+} // namespace detail::meta_either_std_expected_
+
 template <class T, class E>
 inline constexpr bool is_result_type<std::expected<T, E>> = true;
 
@@ -36,6 +43,8 @@ struct meta_either<std::expected<T, E>>
 
   template <class U>
   using rebind_left = std::expected<T, U>;
+
+  using tag_t = detail::meta_either_std_expected_::tag_t;
 
   static constexpr auto left = []<class S>(S &&self) -> decltype(auto)
     requires(std::same_as<detail::common_::bare_t<S>, Self>)
