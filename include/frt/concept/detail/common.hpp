@@ -28,6 +28,9 @@ template <class T>
 concept IsVoid = std::is_void_v<bare_t<T>>;
 
 template <class T>
+concept IsVoidLike = std::same_as<bare_t<T>, Void> || IsVoid<T>;
+
+template <class T>
 concept IsNotVoid = !IsVoid<T>;
 
 template <class F, class Arg>
