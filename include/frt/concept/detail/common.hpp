@@ -146,4 +146,14 @@ using FwdT = decltype(std::forward_like<Fwd>(std::declval<T>()));
 template <class T>
 using SelectedType = std::conditional_t<IsVoid<T>, Void, bare_t<T>>;
 
+struct tag_t
+{
+  struct Secret
+  {
+    constexpr Secret() noexcept = default;
+  };
+
+  constexpr explicit tag_t(Secret) noexcept {}
+};
+
 } // namespace frt::detail::common_

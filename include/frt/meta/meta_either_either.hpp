@@ -18,14 +18,8 @@ namespace frt
 {
 namespace detail::meta_either_either
 {
-struct tag_t
+struct tag_t : common_::tag_t
 {
-  struct Secret
-  {
-    constexpr Secret() noexcept = default;
-  };
-
-  constexpr explicit tag_t(Secret) noexcept {}
 };
 } // namespace detail::meta_either_either
 
