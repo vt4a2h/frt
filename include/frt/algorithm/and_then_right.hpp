@@ -47,7 +47,7 @@ template <class R>
 using RightT = meta_either<common_::bare_t<R>>::right_t;
 
 template <IsResultType Result, class F, class... Args>
-  requires(ValidMetaAndThenInResut<Result> && !common_::IsVoid<RightT<Result>>)
+  requires(ValidMetaAndThenInResut<Result> && !common_::IsVoidLike<RightT<Result>>)
 [[nodiscard]] constexpr auto
 and_then_right(Result &&result, F &&f,
                Args &&...args) noexcept(common_::is_nothrow_invocable_with_extra_args<F, FwdRightT<Result>, Args...>)
@@ -94,7 +94,7 @@ and_then_right(Result &&result, F &&f,
 }
 
 template <IsResultType Result, class F, class... Args>
-  requires(ValidMetaAndThenInResut<Result> && common_::IsVoid<RightT<Result>>)
+  requires(ValidMetaAndThenInResut<Result> && common_::IsVoidLike<RightT<Result>>)
 [[nodiscard]] constexpr auto and_then_right(Result &&result, F &&f,
                                             Args &&...args) noexcept(std::is_nothrow_invocable_v<F, Args...>)
 {
